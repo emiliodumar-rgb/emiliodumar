@@ -7,7 +7,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>Emilio Dümar</title>
 <meta name="description" content="Melbourne based editorial and commercial lifestyle photography." />
-<link rel="canonical" href="https://emiliodumar.com/links.html" />
+<meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://emiliodumar.com/links.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Emilio Dümar" />
 <meta property="og:title" content="Emilio Dümar" />
@@ -294,12 +295,12 @@
 
   <div class="links-wrap" id="linksWrap"></div>
 
-  <div class="admin-trigger" onclick="openAdminGate()">···</div>
+  
 </div>
 
 <script>
   // ─── CONFIG ───
-  var ADMIN_PASSWORD = '212Falafel5!';
+  var ADMIN_PASSWORD = null; // editor switched off: a password in public page source protects nothing
   var STORAGE_KEY    = 'emilio_links_v2';
 
   var DEFAULT = {
@@ -361,7 +362,7 @@
   }
 
   function checkPassword() {
-    if (document.getElementById('passwordInput').value === ADMIN_PASSWORD) {
+    if (ADMIN_PASSWORD && document.getElementById('passwordInput').value === ADMIN_PASSWORD) {
       document.getElementById('passwordScreen').classList.remove('show');
       document.getElementById('passwordInput').value = '';
       openAdmin();
