@@ -627,6 +627,7 @@
 
 </div></div>
 
+<script src="form-guard.js"></script>
 <script>
   var isModel = false;
 
@@ -699,6 +700,7 @@
     if (sid === 4) {
       var email = document.getElementById('inp-email').value.trim();
       if (!email) { document.getElementById('inp-email').classList.add('field-error'); showErr('err-4', 'Email is required.'); ok = false; }
+      else if (window.looksLikeEmail && !window.looksLikeEmail(email)) { document.getElementById('inp-email').classList.add('field-error'); showErr('err-4', 'Please check your email address.'); ok = false; }
       else { document.getElementById('inp-email').classList.remove('field-error'); clearErr('err-4'); }
     }
     if (sid === 5) {
@@ -804,6 +806,8 @@
       hairColour:      hairColour,
       paidShoot:       paidShoot,
     };
+
+    if (window.formGuard && !window.formGuard()) { goTo('done'); return; } // looks automated: send nothing
 
     // Send to Google Sheets — text/plain required for no-cors to pass the body through
     fetch(APPS_SCRIPT_URL, {

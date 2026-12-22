@@ -397,6 +397,7 @@
 
 </div></div>
 
+<script src="form-guard.js"></script>
 <script>
   // ── PASTE YOUR APPS SCRIPT WEB APP URL HERE ──
   var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzG0Uh94GZGcoAo443MPxRgqTolP4ZF1sOI1MsXcuUTMtdeSLdzJR6epWr301zsP1VH5A/exec';
@@ -481,6 +482,13 @@
       errEl.classList.add('show');
       return;
     }
+    if (window.looksLikeEmail && !window.looksLikeEmail(email)) {
+      document.getElementById('inp-email').classList.add('field-error');
+      var errFmt = document.getElementById('err-email');
+      errFmt.textContent = 'Please check your email address.';
+      errFmt.classList.add('show');
+      return;
+    }
     document.getElementById('inp-email').classList.remove('field-error');
     var errEl2 = document.getElementById('err-email');
     if (errEl2) errEl2.classList.remove('show');
@@ -496,6 +504,8 @@
       q3:       answers.q3 || '(not answered)',
       q4:       answers.q4 || '(not answered)'
     };
+
+    if (window.formGuard && !window.formGuard()) return; // looks automated: send nothing
 
     fetch(SCRIPT_URL, {
       method: 'POST',

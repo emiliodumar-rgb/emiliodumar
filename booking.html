@@ -486,6 +486,7 @@
 
 </div></div>
 
+<script src="form-guard.js"></script>
 <script>
   var TOTAL = 10;
   var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwneZda57copa8LvqxqCrbJ3WWQylRJTDhCzmtP1dHLdz9bg-Sb5_5k3a7uyC8Jymel/exec';
@@ -508,6 +509,14 @@
       errEl.classList.add('show');
       step.classList.add('shake');
       setTimeout(function(){ step.classList.remove('shake'); }, 400);
+      return;
+    }
+    if (window.looksLikeEmail && !window.looksLikeEmail(email)) {
+      document.getElementById('inp-first').classList.remove('field-error');
+      document.getElementById('inp-last').classList.remove('field-error');
+      document.getElementById('inp-email').classList.add('field-error');
+      errEl.textContent = 'Please check your email address.';
+      errEl.classList.add('show');
       return;
     }
     errEl.classList.remove('show');
@@ -580,6 +589,8 @@
       if (earliest || latest) data['Date range'] = 'Earliest: ' + (earliest || 'n/a') + ', Latest: ' + (latest || 'n/a');
       else delete data['Date range'];
     }
+
+    if (window.formGuard && !window.formGuard()) return; // looks automated: send nothing
 
     fetch(SCRIPT_URL, {
       method: 'POST',

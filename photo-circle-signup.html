@@ -486,6 +486,7 @@
 
 </div></div>
 
+<script src="form-guard.js"></script>
 <script>
   // Flow — 0 = welcome, 'done' = finish
   var FLOW = [0,1,2,3,4,5,6,7,'done'];
@@ -579,6 +580,7 @@
     if (sid === 2) {
       var email = document.getElementById('inp-email').value.trim();
       if (!email) { document.getElementById('inp-email').classList.add('field-error'); showErr('err-2', 'Email is required.'); ok = false; }
+      else if (window.looksLikeEmail && !window.looksLikeEmail(email)) { document.getElementById('inp-email').classList.add('field-error'); showErr('err-2', 'Please check your email address.'); ok = false; }
       else { document.getElementById('inp-email').classList.remove('field-error'); clearErr('err-2'); }
     }
     if (sid === 3) {
@@ -651,6 +653,8 @@
       workshopsSelected: getSelected('opts-6b').join(', '),
       other:            (document.getElementById('inp-other')    || {}).value || ''
     };
+
+    if (window.formGuard && !window.formGuard()) { goTo('done'); return; } // looks automated: send nothing
 
     if (APPS_SCRIPT_URL) {
       fetch(APPS_SCRIPT_URL, {
