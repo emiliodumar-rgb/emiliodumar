@@ -33,6 +33,14 @@
     min-height: 100vh;
     font-weight: 300;
   }
+  @media (max-width: 480px) { html, body { min-height: 100svh; } }
+
+  /* ── BACKGROUND PHOTO ── */
+  html { background: #b98f5c; }
+  body { background: none; }
+  .bg { position: fixed; inset: 0; z-index: -1; }
+  .bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bg::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.28); }
 
   /* ── PAGE ── */
   .page {
@@ -43,16 +51,21 @@
   }
 
   /* ── PROFILE ── */
-  .profile { text-align: center; margin-bottom: 40px; }
+  .profile { text-align: center; margin-bottom: 40px; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,0.45); }
 
 .profile-name {
     font-size: 30px; font-weight: 700; letter-spacing: -0.02em;
-    line-height: 1.1; margin-bottom: 8px;
+    line-height: 1.1; margin-bottom: 14px; display: inline-block;
   }
   .profile-tagline {
-    font-size: 13px; color: var(--muted); letter-spacing: 0.06em;
+    font-size: 13px; letter-spacing: 0.06em;
     text-transform: uppercase; font-weight: 400;
   }
+  .profile-email {
+    display: inline-block; margin-top: 8px;
+    font-size: 15px; font-weight: 400; color: inherit; text-decoration: none;
+  }
+  .profile-email:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   /* ── LINKS ── */
   .links-wrap {
@@ -62,7 +75,8 @@
   .link-item {
     display: flex; align-items: center; justify-content: space-between;
     padding: 16px 20px;
-    border: 1px solid var(--border);
+    background: #fff;
+    border: 1px solid #fff;
     border-radius: 10px;
     text-decoration: none; color: var(--text);
     margin-bottom: 10px;
@@ -227,7 +241,7 @@
   .admin-save-btn:hover { background: #333; }
 
   @media (max-width: 480px) {
-    .page { padding: 48px 20px 32px; justify-content: flex-start; padding-top: 64px; }
+    .page { padding: 40px 20px; min-height: 100svh; }
     .link-manager-item { grid-template-columns: auto 1fr auto auto; }
     .link-url-input { display: none; }
   }
@@ -264,7 +278,7 @@
         </div>
         <div class="admin-field">
           <label class="admin-label">Tagline</label>
-          <input class="admin-input" id="a-tagline" placeholder="e.g. Photographer / Melbourne" />
+          <input class="admin-input" id="a-tagline" placeholder="e.g. Photographer / Producer" />
         </div>
       </div>
 
@@ -287,10 +301,12 @@
 </div>
 
 <!-- MAIN PAGE -->
+<div class="bg" aria-hidden="true"><img src="images_portugal/saudade_edited-2-1400.webp" srcset="images_portugal/saudade_edited-2-1400.webp 1400w, images_portugal/saudade_edited-2-full.webp 2000w" sizes="max(100vw, 140vh)" alt="" /></div>
 <div class="page">
   <div class="profile">
   <a href="https://emiliodumar.com/index.html" class="profile-name" id="profileName" style="text-decoration:none;color:inherit;">Emilio Dümar</a>
-    <p class="profile-tagline" id="profileTagline">Photographer / Melbourne</p>
+    <p class="profile-tagline" id="profileTagline">Photographer / Producer</p>
+    <a class="profile-email" href="mailto:hello@emiliodumar.com">hello@emiliodumar.com</a>
   </div>
 
   <div class="links-wrap" id="linksWrap"></div>
@@ -301,17 +317,15 @@
 <script>
   // ─── CONFIG ───
   var ADMIN_PASSWORD = null; // editor switched off: a password in public page source protects nothing
-  var STORAGE_KEY    = 'emilio_links_v2';
+  var STORAGE_KEY    = 'emilio_links_v3';
 
   var DEFAULT = {
     name:    'Emilio Dümar',
-    tagline: 'Photographer / Melbourne',
+    tagline: 'Photographer / Producer',
     photo:   '',
     links: [
-      { id: 1, label: 'Booking Inquiries', url: 'https://emiliodumar.com/booking.html',         visible: true },
-      { id: 2, label: 'Network Casting',   url: 'https://emiliodumar.com/network-casting.html', visible: true },
-      { id: 3, label: '1:1 Mentoring',     url: 'https://emiliodumar.com/mentoring.html',       visible: true },
-      { id: 4, label: 'Website',           url: 'https://emiliodumar.com/index.html',           visible: true },
+      { id: 1, label: 'Casting', url: 'https://app.setbook.io/intake/an2zu1bjNJiBL_Ag_o9luwRu', visible: true },
+      { id: 2, label: 'Website', url: 'https://emiliodumar.com/index.html',                    visible: true },
     ]
   };
 
