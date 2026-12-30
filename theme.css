@@ -48,8 +48,8 @@ hr, .info-hr, .site-footer, .prints-details, .post-links,
 .footer-news .nl-form { display: flex; gap: 6px; margin-top: 12px; }
 .footer-news input[type="email"] { flex: 1; min-width: 0; border: 1px solid rgba(10,10,10,0.3); border-radius: 0; padding: 13px 14px; font: 400 16px 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #0a0a0a; background: #fff; }
 .footer-news input[type="email"]:focus { outline: 2px solid #0a0a0a; outline-offset: 1px; }
-.footer-news button { border: 0; border-radius: 0; padding: 13px 22px; background: #C9C6BC; color: #0a0a0a; font: 400 15px 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; }
-.footer-news button:hover { background: #B9B5A9; }
+.footer-news button { border: 0; border-radius: 0; padding: 13px 22px; background: #0a0a0a; color: #fff; font: 400 15px 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; }
+.footer-news button:hover { background: #333; }
 .footer-news .nl-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .footer-news .nl-msg { margin-top: 10px; }
 .footer-news .nl-msg:empty { display: none; }
