@@ -256,6 +256,7 @@ button { cursor: pointer; background: none; border: none; font: inherit; }
   text-decoration: none;
 }
 </style>
+  <link rel="stylesheet" href="theme.css" />
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Emilio Dümar, Melbourne based editorial and commercial lifestyle photographer</h1>
@@ -458,6 +459,15 @@ button { cursor: pointer; background: none; border: none; font: inherit; }
 
   <!-- Footer — no prev/next on the landing page -->
   <footer class="site-footer">
+    <section class="footer-news" aria-label="newsletter">
+      <p>stories, poetry, photos, bits and pieces</p>
+      <form class="nl-form" data-source="site footer" novalidate>
+        <input type="email" name="email" placeholder="email for newsletter" aria-label="your email for the newsletter" autocomplete="email" required />
+        <input class="nl-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit">subscribe</button>
+      </form>
+      <p class="nl-msg" role="status"></p>
+    </section>
     <span>&copy; Emilio Dümar &middot; <a href="privacy.html" style="color:inherit">Privacy</a></span>
     <a href="info.html" class="site-footer__center">Contact</a>
     <a href="#page" aria-label="Back to top">↑</a>
@@ -553,5 +563,6 @@ button { cursor: pointer; background: none; border: none; font: inherit; }
 
 })();
 </script>
+<script src="newsletter.js"></script>
 </body>
 </html>
