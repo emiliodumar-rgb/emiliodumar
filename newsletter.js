@@ -8,6 +8,14 @@
     var btn = form.querySelector('button');
     var msg = form.parentNode.querySelector('.nl-msg');
     var label = btn.textContent;
+    var thanks = document.querySelector('.nl-thanks'); // full thank-you screen, only on links.html
+
+    if (thanks) thanks.querySelector('.nl-back').addEventListener('click', function () {
+      form.reset();
+      btn.disabled = false;
+      btn.textContent = label;
+      document.body.classList.remove('nl-done');
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -29,6 +37,12 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d.ok) throw new Error('not saved');
+          if (thanks) {
+            document.body.classList.add('nl-done');
+            window.scrollTo(0, 0);
+            thanks.querySelector('p').focus();
+            return;
+          }
           form.style.display = 'none';
           msg.textContent = 'Thanks for joining the journey! I’ll be in touch soon.';
         })
