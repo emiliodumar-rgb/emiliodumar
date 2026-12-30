@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /decks/
 
 Sitemap: https://emiliodumar.com/sitemap.xml
