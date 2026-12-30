@@ -13,7 +13,7 @@
   <meta property="og:title" content="Info — Emilio Dümar" />
   <meta property="og:description" content="Info — Emilio Dümar Photography" />
   <meta property="og:url" content="https://emiliodumar.com/info.html" />
-  <meta property="og:image" content="https://emiliodumar.com/images_info/screenshot-2025-11-22-at-2.17.40-pm-full.webp" />
+  <meta property="og:image" content="https://emiliodumar.com/images_info/photobooth.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
 /* ============================================================
@@ -507,7 +507,13 @@ button { cursor: pointer; background: none; border: none; font: inherit; }
       padding-top: 64px;
       padding-bottom: 48px;
     }
-    .info-portrait { width: 220px; }
+    .info-pair { display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px; align-items: start; max-width: 570px; }
+    .info-pair .info-print { margin-top: 72px; }
+    /* Paper prints: multiply lets their crooked edges sit on the page paper */
+    .info-print { mix-blend-mode: multiply; }
+
+    .info-prints { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; padding: 64px 28px 32px; }
+    .info-cameras { width: 340px; margin-top: 96px; }
 
     .info-right { max-width: 620px; font-size: 17px; line-height: 1.55; color: #1a1a1a; }
     .info-right p { margin-bottom: 18px; }
@@ -537,7 +543,10 @@ button { cursor: pointer; background: none; border: none; font: inherit; }
     @media (max-width: 700px) {
       .info-top, .info-more { display: block; padding-left: 16px; padding-right: 16px; }
       .info-top { padding-top: 16px; padding-bottom: 28px; }
-      .info-portrait { width: 180px; margin-bottom: 26px; }
+      .info-pair { grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 26px; }
+      .info-pair .info-print { margin-top: 28px; }
+      .info-prints { display: block; padding: 28px 16px 12px; }
+      .info-cameras { width: 68%; margin: 20px 0 0 auto; }
       .info-right { font-size: 15px; line-height: 1.5; }
       .info-right p { margin-bottom: 13px; }
       .btn-contact-now { display: block; }
@@ -704,13 +713,11 @@ button { cursor: pointer; background: none; border: none; font: inherit; }
     <!-- TOP: image left, text + buttons right -->
     <div class="info-top">
 
-      <!-- Left: portrait -->
-      <img
-        class="info-portrait"
-        src="images_info/screenshot-2025-11-22-at-2.17.40-pm-full.webp"
-        alt="Emilio D&uuml;mar"
-        width="629" height="838"
-      />
+      <!-- Left: photobooth portrait + palm trees -->
+      <div class="info-pair">
+        <img src="images_info/photobooth.jpg" alt="Emilio D&uuml;mar holding a camera in a photobooth" width="788" height="1000" />
+        <img class="info-print" src="images_newsletter/palm-trees.jpg" alt="Palm trees under a cloudy sky" width="938" height="1192" />
+      </div>
 
       <!-- Right: bio + button -->
       <div class="info-right">
@@ -723,7 +730,12 @@ button { cursor: pointer; background: none; border: none; font: inherit; }
 
     </div><!-- /.info-top -->
 
-    <!-- BELOW THE FOLD: same two columns -->
+    <!-- BELOW THE FOLD: two faded prints, then the lists -->
+    <div class="info-prints">
+      <img class="info-print" src="images_info/beach-faded.jpg?v=2" alt="A beach seen from above" width="1600" height="900" loading="lazy" />
+      <img class="info-cameras" src="images_info/cameras.jpg" alt="Emilio&rsquo;s cameras, flash and light meter on the floor" width="1200" height="1376" loading="lazy" />
+    </div>
+
     <div class="info-more">
       <div>
         <div class="info-section">
