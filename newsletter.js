@@ -3,28 +3,29 @@
   // Web address of the script attached to the subscriber Sheet
   var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzLcZW2SqLuVSU9IdE0fknp_yXyYNYqVnTxfcIyyvbH51Rg-agQAO6XSkTdr6s3VlrS/exec';
 
-  // Common misspellings, and throwaway inboxes people use to dodge sign-ups
-  var TYPOS = {
-    'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com',
-    'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.com.au': 'gmail.com', 'gmaill.com': 'gmail.com',
-    'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmail.co': 'hotmail.com', 'hotmail.con': 'hotmail.com',
-    'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'iclod.com': 'icloud.com', 'icloud.con': 'icloud.com'
-  };
-  var THROWAWAY = ['mailinator.com', 'guerrillamail.com', 'sharklasers.com', '10minutemail.com', 'temp-mail.org', 'tempmail.com', 'yopmail.com',
-    'trashmail.com', 'throwawaymail.com', 'getnada.com', 'maildrop.cc', 'dispostable.com', 'fakeinbox.com', 'mailnesia.com', 'example.com', 'test.com', 'fake.com'];
+  var BAD_EMAIL = 'That email address doesn’t seem to exist. Please check it.';
+
+  // Common misspellings of real providers, then throwaway inboxes
+  var BLOCKED = [
+    'gmial.com', 'gmai.com', 'gmal.com', 'gamil.com', 'gnail.com', 'gmail.co', 'gmail.con', 'gmail.cm', 'gmail.com.au',
+    'gmaill.com', 'hotmial.com', 'hotmal.com', 'hotmai.com', 'hotmail.co', 'hotmail.con', 'outlok.com', 'outlook.con', 'yaho.com',
+    'yahoo.con', 'iclod.com', 'icloud.con',
+    'mailinator.com', 'guerrillamail.com', 'sharklasers.com', '10minutemail.com', 'temp-mail.org', 'tempmail.com', 'yopmail.com',
+    'trashmail.com', 'throwawaymail.com', 'getnada.com', 'maildrop.cc', 'dispostable.com', 'fakeinbox.com', 'mailnesia.com',
+    'example.com', 'test.com', 'fake.com'
+  ];
 
   // Resolves to a message if the address can't be real, or '' if it looks fine.
   // Looks up whether the part after the @ receives email; only that part is sent, never the address.
   function checkEmail(email) {
     var domain = email.split('@').pop().toLowerCase();
-    if (TYPOS.hasOwnProperty(domain)) return Promise.resolve('Did you mean @' + TYPOS[domain] + '?');
-    if (THROWAWAY.indexOf(domain) > -1) return Promise.resolve('Please use your real email address.');
+    if (BLOCKED.indexOf(domain) > -1) return Promise.resolve(BAD_EMAIL);
     var lookup = fetch('https://dns.google/resolve?type=MX&name=' + encodeURIComponent(domain))
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (d.Status !== 0 && d.Status !== 3) return ''; // lookup trouble, not the visitor's fault
         var receives = d.Status === 0 && (d.Answer || []).some(function (a) { return a.type === 15 && !/^\d+ \.$/.test(a.data); });
-        return receives ? '' : 'That email address doesn’t seem to exist. Please check it.';
+        return receives ? '' : BAD_EMAIL;
       })
       .catch(function () { return ''; });
     var giveUp = new Promise(function (done) { setTimeout(function () { done(''); }, 4000); });
@@ -49,7 +50,7 @@
       e.preventDefault();
       if (btn.disabled) return;
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim())) {
-        msg.textContent = 'Please check your email address.';
+        msg.textContent = BAD_EMAIL;
         input.focus();
         return;
       }
