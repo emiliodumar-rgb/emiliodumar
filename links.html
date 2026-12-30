@@ -29,43 +29,58 @@
   html, body {
     background: var(--bg);
     color: var(--text);
-    font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     min-height: 100vh;
     font-weight: 300;
   }
   @media (max-width: 480px) { html, body { min-height: 100svh; } }
 
-  /* ── BACKGROUND PHOTO ── */
-  html { background: #b98f5c; }
+  /* ── PAPER ── same writing paper as desejo.world, a touch warmer */
+  :root {
+    --paper: #F8F5EE;
+    --grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27420%27%3E%3Cfilter%20id%3D%27p%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.05%27%20numOctaves%3D%275%27%20seed%3D%277%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeDiffuseLighting%20lighting-color%3D%27%23fff%27%20surfaceScale%3D%270.6%27%3E%3CfeDistantLight%20azimuth%3D%2745%27%20elevation%3D%2760%27%2F%3E%3C%2FfeDiffuseLighting%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.42%20%200%200%200%200%20.4%20%200%200%200%200%20.37%20%20-1.0%200%200%200%200.866%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23p%29%27%2F%3E%3C%2Fsvg%3E");
+    --mottle: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27700%27%20height%3D%27700%27%3E%3Cfilter%20id%3D%27p%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.012%27%20numOctaves%3D%275%27%20seed%3D%277%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeDiffuseLighting%20lighting-color%3D%27%23fff%27%20surfaceScale%3D%271.2%27%3E%3CfeDistantLight%20azimuth%3D%2745%27%20elevation%3D%2760%27%2F%3E%3C%2FfeDiffuseLighting%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.42%20%200%200%200%200%20.4%20%200%200%200%200%20.37%20%20-0.6%200%200%200%200.520%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23p%29%27%2F%3E%3C%2Fsvg%3E");
+  }
+  html { background: var(--paper); }
   body { background: none; }
-  .bg { position: fixed; inset: 0; z-index: -1; }
-  .bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .bg::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.28); }
+
+  /* ── PRINT ── old black and white photo, faded into the paper, sitting slightly crooked */
+  .print { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+  .print-photo {
+    position: absolute; inset: 26px 24px 30px 28px;
+    transform: rotate(-0.4deg);
+    clip-path: polygon(0.2% 0.5%, 34% 0%, 71% 0.4%, 99.7% 0.1%, 100% 38%, 99.6% 72%, 99.9% 99.6%, 58% 100%, 22% 99.5%, 0% 99.9%, 0.4% 61%, 0% 27%);
+    background: #F3F0E7;
+  }
+  .print-photo img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block;
+    filter: grayscale(1) sepia(0.12) contrast(0.8) brightness(1.15);
+    opacity: 0.12; mix-blend-mode: multiply;
+  }
+  .print::after { content: ''; position: absolute; inset: 0; background: var(--grain), var(--mottle); }
+  @media (max-width: 600px) { .print-photo { inset: 16px 14px 19px 16px; transform: rotate(-0.45deg); } }
 
   /* ── PAGE ── */
   .page {
     min-height: 100vh;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    padding: 60px 24px 40px;
+    padding: 60px 34px;
+    text-transform: lowercase;
   }
 
   /* ── PROFILE ── */
-  .profile { text-align: center; margin-bottom: 40px; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,0.45); }
+  .profile { text-align: center; margin-bottom: 32px; }
 
 .profile-name {
-    font-size: 30px; font-weight: 700; letter-spacing: -0.02em;
+    font-size: 26px; font-weight: 300; letter-spacing: -0.01em;
     line-height: 1.1; margin-bottom: 14px; display: inline-block;
   }
   .profile-tagline {
-    font-size: 13px; letter-spacing: 0.06em;
-    text-transform: uppercase; font-weight: 400;
+    font-size: 15px; font-weight: 300;
   }
-  .profile-email {
-    display: inline-block; margin-top: 8px;
-    font-size: 15px; font-weight: 400; color: inherit; text-decoration: none;
-  }
-  .profile-email:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .email-row { position: relative; width: fit-content; margin: 6px auto 0; font-size: 15px; font-weight: 300; }
+  .profile-email { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; padding: 10px 0; display: inline-block; user-select: text; -webkit-user-select: text; }
 
   /* ── LINKS ── */
   .links-wrap {
@@ -73,30 +88,35 @@
   }
 
   .link-item {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 20px;
-    background: #fff;
-    border: 1px solid #fff;
-    border-radius: 10px;
-    text-decoration: none; color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    padding: 15px 24px;
+    background: #0a0a0a; color: #fff;
+    border-radius: 0;
+    text-decoration: none;
     margin-bottom: 10px;
-    font-size: 14px; font-weight: 500;
-    letter-spacing: 0.01em;
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
-    opacity: 0;
-    animation: linkIn 0.4s ease forwards;
+    font-size: 15px; font-weight: 300;
+    transition: background 0.15s;
   }
-  .link-item:hover { background: var(--text); color: #fff; border-color: var(--text); }
-  .link-arrow {
-    font-size: 13px; opacity: 0.4; transition: opacity 0.15s, transform 0.15s;
-    flex-shrink: 0;
-  }
-  .link-item:hover .link-arrow { opacity: 1; transform: translateX(3px); }
+  .link-item:hover { background: #333; }
+  .link-arrow { display: none; }
 
   @keyframes linkIn {
     from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
   }
+
+  /* ── NEWSLETTER ── */
+  .nl-form { display: flex; gap: 6px; }
+  .nl-form input[type="email"] { flex: 1; min-width: 0; border: 1px solid rgba(10,10,10,0.3); border-radius: 0; padding: 13px 14px; font: 300 16px 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #0a0a0a; background: #fff; }
+  .nl-form input[type="email"]:focus { outline: 2px solid #0a0a0a; outline-offset: 1px; }
+  .nl-form button { border: 0; border-radius: 0; padding: 13px 22px; background: #0a0a0a; color: #fff; font: 300 15px 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; }
+  .nl-form button:hover { background: #333; }
+  .nl-form .nl-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .nl-card { width: 100%; max-width: 400px; margin-bottom: 28px; text-align: left; }
+  .nl-card h2 { font-size: 15px; font-weight: 300; letter-spacing: 0.01em; }
+  .nl-card p { font-size: 15px; line-height: 1.5; font-weight: 300; color: #0a0a0a; margin: 4px 0 14px; }
+  .nl-card .nl-msg { margin: 10px 0 0; color: #0a0a0a; }
+  .nl-card .nl-msg:empty { display: none; }
 
   /* ── ADMIN TRIGGER ── */
   .admin-trigger {
@@ -121,14 +141,14 @@
     width: 100%; border: 1px solid var(--border); border-radius: 8px;
     padding: 13px 16px; font-size: 15px; outline: none; text-align: center;
     letter-spacing: 0.08em; margin-bottom: 10px;
-    font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     transition: border-color 0.2s;
   }
   .password-input:focus { border-color: var(--text); }
   .password-btn {
     width: 100%; background: var(--text); color: #fff; border: none;
     border-radius: 8px; padding: 13px; font-size: 14px; font-weight: 600;
-    cursor: pointer; font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+    cursor: pointer; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     transition: background 0.15s;
   }
   .password-btn:hover { background: #333; }
@@ -173,7 +193,7 @@
   .admin-input {
     width: 100%; border: 1px solid var(--border); border-radius: 6px;
     padding: 10px 12px; font-size: 14px; outline: none;
-    font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif; font-weight: 300;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 300;
     transition: border-color 0.2s; color: var(--text); background: #fff;
   }
   .admin-input:focus { border-color: var(--text); }
@@ -199,7 +219,7 @@
   .link-label-input, .link-url-input {
     border: 1px solid var(--border); border-radius: 6px;
     padding: 8px 10px; font-size: 13px; outline: none;
-    font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif; font-weight: 300;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 300;
     transition: border-color 0.2s; color: var(--text); width: 100%;
   }
   .link-label-input:focus, .link-url-input:focus { border-color: var(--text); }
@@ -219,7 +239,7 @@
   .add-link-btn {
     width: 100%; border: 1px dashed var(--border); border-radius: 8px;
     padding: 12px; font-size: 13px; color: var(--muted); background: none;
-    cursor: pointer; font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+    cursor: pointer; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     transition: all 0.15s; letter-spacing: 0.02em;
   }
   .add-link-btn:hover { border-color: var(--text); color: var(--text); background: #fafafa; }
@@ -236,12 +256,12 @@
   .admin-save-btn {
     background: var(--text); color: #fff; border: none; border-radius: 6px;
     padding: 12px 28px; font-size: 14px; font-weight: 600; cursor: pointer;
-    font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif; transition: background 0.15s;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; transition: background 0.15s;
   }
   .admin-save-btn:hover { background: #333; }
 
   @media (max-width: 480px) {
-    .page { padding: 40px 20px; min-height: 100svh; }
+    .page { padding: 40px 34px; min-height: 100svh; }
     .link-manager-item { grid-template-columns: auto 1fr auto auto; }
     .link-url-input { display: none; }
   }
@@ -301,13 +321,23 @@
 </div>
 
 <!-- MAIN PAGE -->
-<div class="bg" aria-hidden="true"><img src="images_portugal/saudade_edited-2-1400.webp" srcset="images_portugal/saudade_edited-2-1400.webp 1400w, images_portugal/saudade_edited-2-full.webp 2000w" sizes="max(100vw, 140vh)" alt="" /></div>
+<div class="print" aria-hidden="true"><div class="print-photo"><img src="images_portugal/saudade-final--13-1400.webp" srcset="images_portugal/saudade-final--13-900.webp 900w, images_portugal/saudade-final--13-1400.webp 1400w" sizes="max(100vw, 75vh)" alt="" /></div></div>
 <div class="page">
   <div class="profile">
-  <a href="https://emiliodumar.com/index.html" class="profile-name" id="profileName" style="text-decoration:none;color:inherit;">Emilio Dümar</a>
-    <p class="profile-tagline" id="profileTagline">Photographer / Producer</p>
-    <a class="profile-email" href="mailto:hello@emiliodumar.com">hello@emiliodumar.com</a>
+  <a href="https://emiliodumar.com/index.html" class="profile-name" id="profileName" style="text-decoration:none;color:inherit;">emilio dümar</a>
+    <p class="profile-tagline" id="profileTagline">photographer / producer</p>
+    <div class="email-row"><a class="profile-email" href="mailto:hello@emiliodumar.com">hello@emiliodumar.com</a></div>
   </div>
+
+  <section class="nl-card" id="newsletter" aria-label="newsletter">
+    <p>stories, poetry, photos, bits and pieces</p>
+    <form class="nl-form" data-source="links" novalidate>
+      <input type="email" name="email" placeholder="email for newsletter" aria-label="your email for the newsletter" autocomplete="email" required />
+      <input class="nl-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit">subscribe</button>
+    </form>
+    <p class="nl-msg" role="status"></p>
+  </section>
 
   <div class="links-wrap" id="linksWrap"></div>
 
@@ -317,15 +347,14 @@
 <script>
   // ─── CONFIG ───
   var ADMIN_PASSWORD = null; // editor switched off: a password in public page source protects nothing
-  var STORAGE_KEY    = 'emilio_links_v3';
+  var STORAGE_KEY    = 'emilio_links_v4';
 
   var DEFAULT = {
-    name:    'Emilio Dümar',
-    tagline: 'Photographer / Producer',
+    name:    'emilio dümar',
+    tagline: 'photographer / producer',
     photo:   '',
     links: [
-      { id: 1, label: 'Casting', url: 'https://app.setbook.io/intake/an2zu1bjNJiBL_Ag_o9luwRu', visible: true },
-      { id: 2, label: 'Website', url: 'https://emiliodumar.com/index.html',                    visible: true },
+      { id: 2, label: 'website', url: 'https://emiliodumar.com/index.html',                    visible: true },
     ]
   };
 
@@ -523,5 +552,6 @@ adminLinks = data.links.map(function(l){ return Object.assign({}, l); });
   // Init
   renderPage();
 </script>
+<script src="newsletter.js"></script>
 </body>
 </html>
