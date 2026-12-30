@@ -44,10 +44,16 @@
   button { margin-top: 24px; border: 0; border-radius: 0; padding: 14px 28px; background: #0a0a0a; color: #fff; font: 300 15px 'Helvetica Neue', Helvetica, Arial, sans-serif; cursor: pointer; }
   button:hover { background: #333; }
   button:disabled { opacity: 0.5; cursor: default; }
+  .ask { width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center; }
   .nl-form { width: 100%; max-width: 340px; margin-top: 26px; }
   .nl-form input[type="email"] { width: 100%; border: 1px solid rgba(10,10,10,0.3); border-radius: 0; padding: 15px 14px; font: 300 16px 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #0a0a0a; background: #fff; text-align: center; }
   .nl-form input[type="email"]:focus { outline: 2px solid #0a0a0a; outline-offset: 1px; }
   .nl-form button { width: 100%; margin-top: 8px; padding: 16px; text-transform: lowercase; }
+  .yes { display: none; }
+  .has-code .yes { display: block; }
+  .has-code .ask { display: none; }
+  .yes button { background: none; color: #0a0a0a; padding: 8px; margin-top: 18px; font-size: 13px; text-decoration: underline; text-transform: lowercase; }
+  .yes button:hover { background: none; }
   .nl-form .nl-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 </style>
 </head>
@@ -55,6 +61,7 @@
 <div class="print" aria-hidden="true"><div class="print-photo"><img src="images_portugal/saudade-final--13-1400.webp" srcset="images_portugal/saudade-final--13-900.webp 900w, images_portugal/saudade-final--13-1400.webp 1400w" sizes="max(100vw, 75vh)" alt="" /></div></div>
 <main>
   <h1>emilio dümar</h1>
+  <div class="ask">
   <p>personal writing, photo stories, creative life, motivation, inspiration, that sort of thing</p>
   <form class="nl-form" data-source="casting email" novalidate>
     <input type="email" name="email" placeholder="your email" aria-label="your email for the newsletter" autocomplete="email" inputmode="email" autocapitalize="off" required />
@@ -62,7 +69,56 @@
     <button type="submit">sign me up</button>
   </form>
   <p class="nl-msg" role="status"></p>
+  </div>
+  <div class="yes">
+    <p class="yes-msg" role="status">one sec…</p>
+    <button type="button" class="yes-undo" hidden>tapped by accident? undo</button>
+  </div>
 </main>
 <script src="newsletter.js"></script>
+<script>
+/* "yes" button in an invite email: join#<private code> signs that person up, no typing */
+(function () {
+  var code = location.hash.slice(1);
+  if (!/^[0-9a-f-]{36}$/.test(code)) return;
+  var URL_ = 'https://script.google.com/macros/s/AKfycbzLcZW2SqLuVSU9IdE0fknp_yXyYNYqVnTxfcIyyvbH51Rg-agQAO6XSkTdr6s3VlrS/exec';
+  var msg = document.querySelector('.yes-msg');
+  var undo = document.querySelector('.yes-undo');
+  document.body.classList.add('has-code');
+
+  function send(action) {
+    return fetch(URL_, { method: 'POST', body: new URLSearchParams({ action: action, code: code }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d.ok) throw new Error('not saved'); });
+  }
+  function askInstead() { document.body.classList.remove('has-code'); }
+
+  // Email security scanners open links too: only count a page someone is really looking at
+  var started = false;
+  function go() {
+    if (started || document.visibilityState !== 'visible' || navigator.webdriver) return;
+    started = true;
+    setTimeout(function () {
+      send('yes').then(function () {
+        msg.textContent = 'thanks for joining the journey! i’ll be in touch soon.';
+        undo.hidden = false;
+      }).catch(askInstead);
+    }, 1200);
+  }
+  document.addEventListener('visibilitychange', go);
+  go();
+
+  undo.addEventListener('click', function () {
+    undo.disabled = true;
+    send('undo').then(function () {
+      undo.hidden = true;
+      msg.textContent = 'no worries, you’re off the list.';
+    }).catch(function () {
+      undo.disabled = false;
+      msg.textContent = 'that didn’t go through. please try again.';
+    });
+  });
+})();
+</script>
 </body>
 </html>
